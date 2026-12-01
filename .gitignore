@@ -1,1 +1,13 @@
-data/
+# Ignore raw and precesed large datasets
+data/raw/
+data/processed/
+
+*parquet
+*.csv
+*.zip
+*.tar.gz
+
+# Ignore model checkpoints and cache
+checkpoints/
+__pycache__/
+.env
