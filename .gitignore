@@ -1,7 +1,6 @@
 # Ignore raw and precesed large datasets
 data/raw/
 data/processed/
-
 *parquet
 *.csv
 *.zip
