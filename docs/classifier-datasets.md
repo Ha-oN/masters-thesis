@@ -7,7 +7,8 @@ potential datasets:
 - SmartMedia News Dataset https://reclab.idi.ntnu.no/dataset/ -> but all articles come from adressa directly
     - 
 - Norsk aviskorpus https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-4/ -> several news outlet this time 
-    - saved as `articles.zip` in data/ 
+    - saved as `articles.zip` in hugging-face see script?
+    - sample saved in data/sample/articles -> path to .xml article `articles_sample.zip` -> `nak_2012` -> four examples .tar.gz two for adressa and two for Aftenposten one per language ie one in bokmal and one in nynorsk 
         -  articles from 2012 to 2019, 
         -  11 news outlets
              |Acronyms.| Outlet |
