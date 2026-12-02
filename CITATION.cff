@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset pipeline in your research, please cite it as below."
+type: software
+title: "Liquid Content AI Pipeline — Master's Thesis"
+abstract: "Reproducible data ingestion, preprocessing, and modeling pipeline for dynamic multi-modal liquid content."
+authors:
+  - family-names: "Coudert"
+    given-names: "Noah"
+    # orcid: "https://orcid.org/0000-0000-0000-0000" # Optional: remove if you don't have one
+version: "0.1.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/your-username/masters-thesis"
+license: "MIT"
+keywords:
+  - "artificial-intelligence"
+  - "liquid-content"
+  - "reproducible-research"
+  - "masters-thesis"
