@@ -12,14 +12,14 @@ if __name__ == "__main__":
         raise ValueError("HF_DATASET_ID not found in .env file. Please set it to your Hugging Face dataset repository ID.")
 
     # Uploading the raw dataset for the classifier
-    local_path = os.getenv("PATH_CLASSIFIER_RAW_DATASET")
+    local_path = os.getenv("RAW_DATASET_PATH_CLASSIFIER")
     if not local_path:
-        raise ValueError("PATH_CLASSIFIER_RAW_DATASET not found in .env file. Please set it to the path of your raw dataset.")
+        raise ValueError("RAW_DATASET_PATH_CLASSIFIER not found in .env file. Please set it to the path of your raw dataset.")
 
     upload_to_hub(
         local_path=local_path,
         repo_id=repo_id,
-        path_in_repo="raw/classifier_dataset.zip",
+        path_in_repo=os.getenv("HF_RAW_DATASET_PATH_CLASSIFIER"),
         private=True
     )
 

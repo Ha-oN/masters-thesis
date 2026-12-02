@@ -4,12 +4,13 @@ import os
 
 load_dotenv(find_dotenv())
 
-PATH_CLASSIFIER_RAW_DATASET = os.getenv("PATH_CLASSIFIER_RAW_DATASET")
-if not PATH_CLASSIFIER_RAW_DATASET:
-    raise ValueError("PATH_CLASSIFIER_RAW_DATASET not found in .env file. Please set it to the path of your raw dataset.")
+PATH__RAW_DATASETS = os.getenv("PATH_RAW_DATASETS")
+
+if not PATH__RAW_DATASETS:
+    raise ValueError("PATH_RAW_DATASETS not found in .env file. Please set it to the path where your raw datasets should be downloaded.")
 
 download_from_hub(
     repo_id=os.getenv("HF_DATASET_ID"),
-    path_in_repo="raw/classifier_dataset.zip",
-    local_dir=PATH_CLASSIFIER_RAW_DATASET
+    path_in_repo=os.getenv("HF_RAW_DATASET_PATH_CLASSIFIER"),
+    local_dir=PATH__RAW_DATASETS
 )

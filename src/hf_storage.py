@@ -3,6 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv, find_dotenv
 from huggingface_hub import HfApi, create_repo, hf_hub_download
 import socket
+import shutil
 
 load_dotenv(find_dotenv())
 
@@ -70,25 +71,33 @@ def upload_to_hub(
     return url
 
 def download_from_hub(
-        repo_id: str,
-        path_in_repo: str,
-        local_dir: str | Path = "./data/",
+    repo_id: str,
+    path_in_repo: str,
+    local_dir: str | Path = "./data/",
 ) -> Path:
     """
-    Downloads a specific file from the Hugging Face repository for the project.
-        Args:
-        repo_id (str): The repository ID on Hugging Face.
-        path_in_repo (str): The path to the file in the repository.
-        local_dir (str | Path): The local directory where the file will be saved.
-        Returns:
-        Path: The local path to the downloaded file.
+    Downloads a specific file from Hugging Face directly into `local_dir`
+    (or saves it to `local_dir` if a full file path is given), without
+    recreating Hugging Face subfolder trees.
     """
     _, token = get_hf_client()
-    dowloaded_path = hf_hub_download(
+    target = Path(local_dir)
+    repo_filename = Path(path_in_repo).name
+
+    # 1. Download into HF's default cache (no nested local folders created)
+    cached_path = hf_hub_download(
         repo_id=repo_id,
         filename=path_in_repo,
         repo_type="dataset",
-        local_dir=str(local_dir),
         token=token,
     )
-    return Path(dowloaded_path)
+
+    # 2. Decide exact destination file path
+    # If target looks like a file path (e.g., "./data/raw/my_name.zip"), use it directly.
+    # Otherwise treat target as a directory (e.g., "./data/raw/") and keep the repo filename.
+    dest_path = target if target.suffix else target / repo_filename
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # 3. Copy the file straight to the exact destination
+    shutil.copy2(cached_path, dest_path)
+    return dest_path
