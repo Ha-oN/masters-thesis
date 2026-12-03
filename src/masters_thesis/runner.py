@@ -5,8 +5,7 @@ import sys
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 def run_script(name: str, script_path: str, args: list[str] | None = None) -> None:
     """
     Runs a Python script inside the active .venv with PROJECT_ROOT on PYTHONPATH.

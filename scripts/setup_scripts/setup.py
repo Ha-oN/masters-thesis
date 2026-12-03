@@ -1,4 +1,4 @@
-from src.runner import run_pipeline_cli
+from masters_thesis.runner import run_pipeline_cli
 
 SCRIPTS = {
     "create_hf_repo": "scripts/setup_scripts/create_hf_repository.py",

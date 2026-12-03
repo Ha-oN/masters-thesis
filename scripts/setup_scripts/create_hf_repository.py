@@ -1,4 +1,4 @@
-from src.hf_storage import ensure_dataset_repo
+from masters_thesis.hf_storage import ensure_dataset_repo
 from dotenv import load_dotenv, find_dotenv
 import os
 

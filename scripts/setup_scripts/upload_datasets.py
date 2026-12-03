@@ -1,4 +1,4 @@
-from src.hf_storage import upload_to_hub
+from masters_thesis.hf_storage import upload_to_hub
 from dotenv import load_dotenv, find_dotenv
 import os
 
