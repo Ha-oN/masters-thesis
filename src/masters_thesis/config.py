@@ -17,12 +17,15 @@ class PathsConfig:
     cache: Path = PROJECT_ROOT / "data" / "cache"
     results: Path = PROJECT_ROOT / "results"
     configs: Path = PROJECT_ROOT / "configs"
+    classifier_dataset: Path = os.getenv("PATH_RAW_CLASSIFIER_DATASET", PROJECT_ROOT / "data" / "raw" / "classifier_dataset.zip")
 
 
 @dataclass(frozen=True)
 class HFConfig:
     token: str | None = os.getenv("HF_TOKEN")
     dataset_id: str = os.getenv("HF_DATASET_ID", "")
+
+    # Paths in the repository
     path_raw_dataset_path_classifier: str = os.getenv("HF_RAW_DATASET_PATH_CLASSIFIER", "raw_datasets/classifier_dataset.jsonl")
 
 
