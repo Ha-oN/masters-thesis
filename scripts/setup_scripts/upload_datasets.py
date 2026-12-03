@@ -1,25 +1,25 @@
 from masters_thesis.hf_storage import upload_to_hub
 from dotenv import load_dotenv, find_dotenv
 import os
-
+from masters_thesis.config import settings
 
 
 
 if __name__ == "__main__":
     load_dotenv(find_dotenv())
-    repo_id = os.getenv("HF_DATASET_ID")
+    repo_id = settings.hf_dataset_id
     if not repo_id:
         raise ValueError("HF_DATASET_ID not found in .env file. Please set it to your Hugging Face dataset repository ID.")
 
     # Uploading the raw dataset for the classifier
-    local_path = os.getenv("RAW_DATASET_PATH_CLASSIFIER")
+    local_path = settings.raw_dataset_path_classifier
     if not local_path:
         raise ValueError("RAW_DATASET_PATH_CLASSIFIER not found in .env file. Please set it to the path of your raw dataset.")
 
     upload_to_hub(
         local_path=local_path,
         repo_id=repo_id,
-        path_in_repo=os.getenv("HF_RAW_DATASET_PATH_CLASSIFIER"),
+        path_in_repo=settings.hf_raw_dataset_path_classifier,
         private=True
     )
 

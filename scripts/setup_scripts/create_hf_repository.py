@@ -1,10 +1,11 @@
 from masters_thesis.hf_storage import ensure_dataset_repo
 from dotenv import load_dotenv, find_dotenv
 import os
+from masters_thesis.config import settings
 
-load_dotenv(find_dotenv())
 
-default_repo_id = os.getenv("HF_DATASET_ID")
+
+default_repo_id = settings.hf_dataset_id
 if not default_repo_id:
     raise ValueError("HF_DATASET_ID not found in .env file. Please set it to your Hugging Face dataset repository ID.")
 
