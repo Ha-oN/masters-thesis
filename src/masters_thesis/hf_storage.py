@@ -23,14 +23,14 @@ def get_hf_client() -> tuple[HfApi, str]:
     """
     Loads credentials from .env and return an authenticated HfApi client.
     """
-    if not settings.hf_token:
+    if not settings.hf.token:
         raise ValueError("HF_TOKEN not found in .env file. Please set it to your Hugging Face token.")
-    return HfApi(token=settings.hf_token), settings.hf_token
+    return HfApi(token=settings.hf.token), settings.hf.token
 
 
 def ensure_dataset_repo(repo_id: str | None = None, private: bool = True) -> str:
     """Creates the Hugging Face dataset repository if it does not exist and returns its URL."""
-    target_repo = repo_id or settings.hf_dataset_id
+    target_repo = repo_id or settings.hf.dataset_id
     if not target_repo:
         raise ValueError("HF_DATASET_ID not set in .env and no repo_id provided.")
 
@@ -55,7 +55,7 @@ def upload_to_hub(
         Returns:
         str: The URL of the uploaded file.
     """
-    target_repo = repo_id or settings.hf_dataset_id
+    target_repo = repo_id or settings.hf.dataset_id
     local_file = Path(local_path)
     if not local_file.exists():
         raise FileNotFoundError(f"File {local_file} does not exist.")
@@ -84,7 +84,7 @@ def download_from_hub(
     (or saves it to `local_dir` if a full file path is given), without
     recreating Hugging Face subfolder trees.
     """
-    target_repo = repo_id or settings.hf_dataset_id
+    target_repo = repo_id or settings.hf.dataset_id
     _, token = get_hf_client()
     target = Path(local_dir)
     repo_filename = Path(path_in_repo).name

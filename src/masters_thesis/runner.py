@@ -3,8 +3,9 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from masters_thesis.config import PROJECT_ROOT
+from masters_thesis.config import settings
 
+PROJECT_ROOT = settings.paths.root
 
 def run_script(name: str, script_path: str, args: list[str] | None = None) -> None:
     """

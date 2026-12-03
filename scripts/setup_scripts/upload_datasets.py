@@ -7,12 +7,12 @@ from masters_thesis.config import settings
 
 if __name__ == "__main__":
     load_dotenv(find_dotenv())
-    repo_id = settings.hf_dataset_id
+    repo_id = settings.hf.dataset_id
     if not repo_id:
         raise ValueError("HF_DATASET_ID not found in .env file. Please set it to your Hugging Face dataset repository ID.")
 
     # Uploading the raw dataset for the classifier
-    local_path = settings.raw_dataset_path_classifier
+    local_path = settings.hf.path_raw_dataset_path_classifier
     if not local_path:
         raise ValueError("RAW_DATASET_PATH_CLASSIFIER not found in .env file. Please set it to the path of your raw dataset.")
 
