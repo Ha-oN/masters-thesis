@@ -9,6 +9,7 @@ description = "Master's thesis research and agentic pipeline"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "accelerate>=1.16.0",
     "beautifulsoup4>=4.15.0",
     "datasets>=5.2.0",
     "matplotlib>=3.11.2",

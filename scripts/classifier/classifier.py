@@ -32,7 +32,7 @@ from masters_thesis.runner import run_script
 
 SCRIPTS = {
     "download_data": "scripts/classifier/download_classifier_dataset.py",
-    "preprocess": "scripts/classifier/preprocess_classifier_dataset.py",
+    "preprocess": "scripts/classifier/run_preprocess.py",
     "clean": "scripts/classifier/clean.py",
 }
 
