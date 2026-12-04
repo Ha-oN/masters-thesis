@@ -1,15 +1,24 @@
-# Ignore raw and precesed large datasets
-data/raw/
-data/processed/
-*parquet
+# Ignore raw, processed, and sample datasets
+data/
+*.parquet
 *.csv
 *.zip
 *.tar.gz
 
-# Ignore model checkpoints and cache
+# Ignore model checkpoints, weights, and caches
 checkpoints/
+models/
+*.safetensors
+*.bin
+*.pt
 __pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Ignore environment & macOS metadata
 .env
 .venv/
 venv/
-.ipynb_checkpoints/.DS.Store
+.DS_Store
