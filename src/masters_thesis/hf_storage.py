@@ -5,6 +5,7 @@ from huggingface_hub import HfApi, create_repo, hf_hub_download
 import socket
 import shutil
 from masters_thesis.config import settings
+import stat
 
 
 _orig_getaddrinfo = socket.getaddrinfo
@@ -78,6 +79,7 @@ def download_from_hub(
     repo_id: str,
     path_in_repo: str,
     local_dir: str | Path = "./data/",
+    force: bool = False,
 ) -> Path:
     """
     Downloads a specific file from Hugging Face directly into `local_dir`
@@ -85,10 +87,17 @@ def download_from_hub(
     recreating Hugging Face subfolder trees.
     """
     target_repo = repo_id or settings.hf.dataset_id
-    _, token = get_hf_client()
     target = Path(local_dir)
     repo_filename = Path(path_in_repo).name
 
+    dest_path = target if target.suffix else target / repo_filename
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if dest_path.exists() and not force:
+        print(f"Skipping download (already exists): {dest_path}")
+        return dest_path
+
+    _, token = get_hf_client()
     cached_path = hf_hub_download(
         repo_id=target_repo,
         filename=path_in_repo,
@@ -96,8 +105,9 @@ def download_from_hub(
         token=token,
     )
 
-    dest_path = target if target.suffix else target / repo_filename
-    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    if dest_path.exists():
+        os.chmod(dest_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
     shutil.copy2(cached_path, dest_path)
+    os.chmod(dest_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     return dest_path
